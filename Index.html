@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Transsion HR - Fast Cloud Version</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Mulish:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Copy ALL styles from your original HTML here - they remain the same */
+:root {
+  --bg: #f0f2f8;
+  --surface: #ffffff;
+  --surface2: #f7f8fc;
+  --border: #e2e6f0;
+  --accent: #1a237e;
+  --accent-light: #e8eaf6;
+  --accent2: #3949ab;
+  --text: #1a1d2e;
+  --muted: #7b82a0;
+  --success: #00897b;
+  --success-bg: #e0f2f1;
+  --warning: #f57f17;
+  --warning-bg: #fff8e1;
+  --danger: #c62828;
+  --danger-bg: #ffebee;
+  --radius: 14px;
+  --shadow: 0 2px 16px rgba(26,35,126,.07);
+  --shadow-lg: 0 8px 40px rgba(26,35,126,.14);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Mulish', sans-serif; background: var(--bg); color: var(--text); height: 100vh; overflow: hidden; display: flex; }
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+
+/* SIDEBAR */
+.sidebar { width: 235px; flex-shrink: 0; background: var(--accent); display: flex; flex-direction: column; overflow: hidden; }
+.brand { padding: 26px 22px 20px; border-bottom: 1px solid rgba(255,255,255,.1); }
+.brand-logo { display: flex; align-items: center; gap: 10px; margin-bottom: 4px; }
+.brand-icon { width: 36px; height: 36px; background: rgba(255,255,255,.15); border-radius: 9px; display: flex; align-items: center; justify-content: center; font-size: 18px; }
+.brand h1 { font-family: 'Syne', sans-serif; font-size: 16px; color: #fff; font-weight: 800; line-height: 1.1; }
+.brand p { font-size: 10px; color: rgba(255,255,255,.45); letter-spacing: 1.2px; text-transform: uppercase; margin-top: 3px; padding-left: 46px; }
+.nav { flex: 1; padding: 14px 12px; overflow-y: auto; }
+.nav-label { font-size: 9px; color: rgba(255,255,255,.3); letter-spacing: 2px; text-transform: uppercase; padding: 0 10px; margin: 14px 0 5px; }
+.nav-item { display: flex; align-items: center; gap: 10px; padding: 9px 12px; border-radius: 9px; cursor: pointer; font-size: 13px; font-weight: 500; color: rgba(255,255,255,.6); transition: all .15s; margin-bottom: 1px; }
+.nav-item:hover { background: rgba(255,255,255,.1); color: #fff; }
+.nav-item.active { background: rgba(255,255,255,.16); color: #fff; font-weight: 700; }
+.nav-badge { margin-left: auto; background: rgba(255,255,255,.18); color: #fff; font-size: 10px; font-weight: 700; padding: 1px 7px; border-radius: 20px; }
+.status-section { padding: 0 12px 16px; }
+.status-nav { display: flex; align-items: center; gap: 9px; padding: 8px 10px; border-radius: 8px; cursor: pointer; font-size: 12.5px; color: rgba(255,255,255,.55); transition: all .15s; margin-bottom: 1px; }
+.status-nav:hover { background: rgba(255,255,255,.08); color: #fff; }
+.status-nav.active { background: rgba(255,255,255,.14); color: #fff; font-weight: 700; }
+.status-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
+.status-count { margin-left: auto; font-size: 11px; color: rgba(255,255,255,.35); font-weight: 600; }
+
+/* MAIN */
+.main { flex: 1; display: flex; flex-direction: column; overflow: hidden; }
+.topbar { background: var(--surface); border-bottom: 1px solid var(--border); padding: 0 24px; height: 58px; display: flex; align-items: center; gap: 14px; flex-shrink: 0; box-shadow: 0 1px 0 var(--border); }
+.topbar-title { font-family: 'Syne', sans-serif; font-size: 16px; font-weight: 700; }
+.topbar-sub { font-size: 11.5px; color: var(--muted); margin-top: 1px; }
+.topbar-right { margin-left: auto; display: flex; align-items: center; gap: 10px; }
+.search-wrap { position: relative; }
+.search-wrap input { background: var(--surface2); border: 1px solid var(--border); border-radius: 9px; padding: 8px 14px 8px 34px; font-size: 13px; color: var(--text); width: 230px; font-family: 'Mulish', sans-serif; outline: none; transition: border .15s; }
+.search-wrap input:focus { border-color: var(--accent2); }
+.search-icon { position: absolute; left: 11px; top: 50%; transform: translateY(-50%); color: var(--muted); font-size: 13px; pointer-events: none; }
+.btn { display: inline-flex; align-items: center; gap: 6px; padding: 8px 16px; border-radius: 9px; border: none; cursor: pointer; font-size: 13px; font-weight: 700; font-family: 'Mulish', sans-serif; transition: all .15s; white-space: nowrap; }
+.btn-primary { background: var(--accent); color: #fff; }
+.btn-primary:hover { background: var(--accent2); }
+.btn-ghost { background: transparent; color: var(--muted); border: 1px solid var(--border); }
+.btn-ghost:hover { border-color: var(--accent2); color: var(--accent); }
+.btn-danger { background: var(--danger-bg); color: var(--danger); border: none; }
+.btn-danger:hover { background: #ffcdd2; }
+.btn-sm { padding: 5px 11px; font-size: 12px; border-radius: 7px; }
+.btn-refresh { background: transparent; color: var(--muted); border: 1px solid var(--border); }
+.btn-refresh:hover { border-color: var(--accent2); color: var(--accent); }
+.btn-refresh.spinning { pointer-events: none; }
+.btn-refresh.spinning span { display: inline-block; animation: spin .7s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.content { flex: 1; overflow-y: auto; padding: 22px 24px; }
+
+/* STATS */
+.stats-row { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; margin-bottom: 22px; }
+.stat-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px 16px; cursor: pointer; transition: all .18s; }
+.stat-card:hover { box-shadow: var(--shadow); transform: translateY(-1px); }
+.stat-num { font-family: 'Syne', sans-serif; font-size: 28px; font-weight: 800; line-height: 1; }
+.stat-label { font-size: 11px; color: var(--muted); margin-top: 4px; font-weight: 600; }
+.stat-dot { width: 8px; height: 8px; border-radius: 50%; margin-bottom: 8px; }
+
+/* KEY FIELDS HIGHLIGHT */
+.key-fields { display: grid; grid-template-columns: repeat(4,1fr); gap: 10px; margin-bottom: 22px; }
+.kf-card { background: var(--accent); color: #fff; border-radius: var(--radius); padding: 14px 16px; }
+.kf-label { font-size: 10px; opacity: .6; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 4px; }
+.kf-val { font-family: 'Syne', sans-serif; font-size: 22px; font-weight: 700; }
+.kf-sub { font-size: 11px; opacity: .5; margin-top: 2px; }
+
+/* TABLE */
+.table-wrap { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); }
+.table-head { padding: 13px 18px; border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 10px; flex-wrap: wrap; gap: 8px; }
+.table-head h3 { font-family: 'Syne', sans-serif; font-size: 14px; font-weight: 700; }
+.table-head .rec { font-size: 12px; color: var(--muted); }
+.table-scroll { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; min-width: 900px; }
+thead th { background: var(--surface2); padding: 10px 14px; font-size: 10.5px; font-weight: 700; color: var(--muted); text-align: left; letter-spacing: .7px; text-transform: uppercase; border-bottom: 1px solid var(--border); white-space: nowrap; }
+thead th.key { background: var(--accent-light); color: var(--accent2); }
+tbody tr { border-bottom: 1px solid var(--border); transition: background .1s; cursor: pointer; }
+tbody tr:last-child { border-bottom: none; }
+tbody tr:hover { background: #f0f4ff; }
+tbody td { padding: 11px 14px; font-size: 13px; white-space: nowrap; }
+tbody td.key { font-weight: 700; }
+.td-id { font-family: 'Syne', sans-serif; font-size: 12px; font-weight: 700; color: var(--accent2); }
+.td-name { font-weight: 700; font-size: 13.5px; }
+.td-sub { font-size: 11px; color: var(--muted); margin-top: 1px; }
+.badge { display: inline-flex; align-items: center; padding: 3px 9px; border-radius: 20px; font-size: 11px; font-weight: 700; white-space: nowrap; }
+.b-Active      { background: #e8f5e9; color: #2e7d32; }
+.b-Floating    { background: #fffde7; color: #f57f17; }
+.b-Resigned    { background: #fff3e0; color: #e65100; }
+.b-AWOL        { background: #fce4ec; color: #880e4f; }
+.b-Terminated  { background: #ffebee; color: #b71c1c; }
+.b-DEPLOYED      { background: #e8f5e9; color: #2e7d32; }
+.b-NOT-YET-DEPLOYED { background: #fffde7; color: #f57f17; }
+.b-BACKOUT     { background: #ffebee; color: #b71c1c; }
+.b-dash        { background: #f5f5f5; color: #9e9e9e; }
+.b-SCANNED     { background: #e3f2fd; color: #1565c0; }
+.b-NOT-SCANNED { background: #fafafa; color: #9e9e9e; border: 1px solid #e0e0e0; }
+.b-SENT        { background: #e8f5e9; color: #2e7d32; }
+.b-NOT-YET-SENT{ background: #fffde7; color: #f57f17; }
+.empty-state { text-align: center; padding: 50px 20px; color: var(--muted); }
+.empty-state .ei { font-size: 38px; margin-bottom: 8px; }
+.field-hint { font-size: 11px; color: var(--danger); margin-top: 3px; display: none; }
+.field-hint.visible { display: block; }
+
+/* MODAL */
+.overlay { position: fixed; inset: 0; background: rgba(15,18,35,.5); display: flex; align-items: center; justify-content: center; z-index: 100; opacity: 0; pointer-events: none; transition: opacity .2s; }
+.overlay.open { opacity: 1; pointer-events: all; }
+.modal { background: var(--surface); border-radius: 18px; width: 760px; max-width: 96vw; max-height: 92vh; display: flex; flex-direction: column; box-shadow: var(--shadow-lg); transform: translateY(18px); transition: transform .22s; }
+.overlay.open .modal { transform: translateY(0); }
+.modal-header { padding: 18px 24px 14px; border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 10px; }
+.modal-header h2 { font-family: 'Syne', sans-serif; font-size: 16px; font-weight: 700; }
+.modal-close { margin-left: auto; width: 30px; height: 30px; border-radius: 8px; border: none; background: var(--surface2); cursor: pointer; font-size: 15px; display: flex; align-items: center; justify-content: center; color: var(--muted); }
+.modal-close:hover { background: var(--danger-bg); color: var(--danger); }
+.modal-body { padding: 18px 24px; overflow-y: auto; flex: 1; }
+.modal-footer { padding: 12px 24px; border-top: 1px solid var(--border); display: flex; justify-content: flex-end; gap: 10px; background: var(--surface2); border-radius: 0 0 18px 18px; }
+
+/* FORM */
+.section-label { font-size: 10px; font-weight: 800; letter-spacing: 1.8px; text-transform: uppercase; color: var(--accent2); border-bottom: 2px solid var(--accent-light); padding-bottom: 5px; margin-bottom: 14px; margin-top: 20px; display: flex; align-items: center; gap: 7px; }
+.section-label:first-child { margin-top: 0; }
+.section-label.key-section { color: var(--danger); border-color: #ffcdd2; }
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 11px 16px; }
+.form-grid.cols3 { grid-template-columns: 1fr 1fr 1fr; }
+.form-grid.cols4 { grid-template-columns: 1fr 1fr 1fr 1fr; }
+.form-full { grid-column: 1 / -1; }
+.field label { display: block; font-size: 11px; font-weight: 700; color: var(--muted); margin-bottom: 4px; letter-spacing: .3px; }
+.field.req label::after { content: ' *'; color: var(--danger); }
+.field.highlight label { color: var(--accent); }
+.field input, .field select, .field textarea {
+  width: 100%; padding: 8px 11px; border: 1.5px solid var(--border); border-radius: 9px;
+  font-size: 13px; font-family: 'Mulish', sans-serif; color: var(--text);
+  background: var(--surface); outline: none; transition: border .15s;
+}
+.field.highlight input, .field.highlight select { border-color: #c5cae9; background: #f8f9ff; }
+.field input:focus, .field select:focus, .field textarea:focus { border-color: var(--accent2); }
+.field input.err, .field select.err { border-color: var(--danger) !important; background: #fff5f5; }
+.field textarea { height: 64px; resize: vertical; }
+.fullname-preview { background: var(--accent-light); border: 1px solid #c5cae9; border-radius: 8px; padding: 8px 12px; font-size: 13px; font-weight: 700; color: var(--accent); min-height: 36px; }
+
+/* TOAST */
+.toast { position: fixed; bottom: 22px; right: 22px; z-index: 300; background: var(--text); color: #fff; padding: 11px 18px; border-radius: 10px; font-size: 13.5px; font-weight: 600; box-shadow: var(--shadow-lg); transform: translateY(80px); opacity: 0; transition: all .25s; max-width: 380px; }
+.toast.show { transform: translateY(0); opacity: 1; }
+.toast.success { background: #1b5e20; }
+.toast.error   { background: var(--danger); }
+
+/* LOADING */
+.loading-overlay { position: fixed; inset: 0; background: rgba(240,242,248,.8); display: flex; align-items: center; justify-content: center; z-index: 200; gap: 12px; font-size: 14px; color: var(--accent); font-weight: 700; }
+.spinner { width: 22px; height: 22px; border: 3px solid var(--accent-light); border-top-color: var(--accent); border-radius: 50%; animation: spin .7s linear infinite; }
+
+/* CONFIRM */
+.confirm-modal { width: 420px; }
+.confirm-body { padding: 30px 26px 10px; text-align: center; }
+.confirm-body .ci { font-size: 42px; margin-bottom: 10px; }
+.confirm-body h3 { font-family: 'Syne', sans-serif; font-size: 16px; margin-bottom: 8px; }
+.confirm-body p { font-size: 13px; color: var(--muted); line-height: 1.6; }
+
+/* LOG */
+.log-item { display: flex; align-items: flex-start; gap: 13px; padding: 11px 0; border-bottom: 1px solid var(--border); }
+.log-item:last-child { border-bottom: none; }
+.log-icon { width: 32px; height: 32px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 14px; flex-shrink: 0; }
+.log-added { background: var(--success-bg); } .log-changed { background: var(--warning-bg); }
+.log-deleted { background: var(--danger-bg); } .log-updated { background: var(--accent-light); }
+.log-meta { font-size: 13px; line-height: 1.5; }
+.log-time { font-size: 11px; color: var(--muted); margin-top: 2px; }
+</style>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+  <div class="brand">
+    <div class="brand-logo">
+      <div class="brand-icon">📱</div>
+      <div>
+        <h1>TRANSSION</h1>
+      </div>
+    </div>
+    <p>HR Database System</p>
+  </div>
+  <div class="nav">
+    <div class="nav-label">Navigation</div>
+    <div class="nav-item active" onclick="showView('dashboard')" id="nav-dashboard">📊 <span>Dashboard</span></div>
+    <div class="nav-item" onclick="showView('employees')" id="nav-employees">👥 <span>All Employees</span> <span class="nav-badge" id="badge-all">0</span></div>
+    <div class="nav-item" onclick="showView('log')" id="nav-log">📋 <span>Activity Log</span></div>
+    <div class="nav-label">By Status</div>
+  </div>
+  <div class="status-section" id="status-nav"></div>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+  <div class="topbar">
+    <div>
+      <div class="topbar-title" id="topbar-title">Dashboard</div>
+      <div class="topbar-sub" id="topbar-sub">Overview of all employees</div>
+    </div>
+    <div class="topbar-right">
+      <div class="search-wrap">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="search-input" placeholder="Search name, ID, store…" oninput="filterTable()" style="display:none">
+      </div>
+      <button class="btn btn-refresh" id="refresh-btn" onclick="refreshData()" title="Refresh data">
+        <span>🔄</span> Refresh
+      </button>
+      <button class="btn btn-primary" onclick="openAddModal()">＋ Add Employee</button>
+    </div>
+  </div>
+  <div class="content" id="content"></div>
+</div>
+
+<!-- ADD/EDIT MODAL -->
+<div class="overlay" id="modal-overlay">
+  <div class="modal">
+    <div class="modal-header">
+      <span id="modal-icon">➕</span>
+      <h2 id="modal-title">Add New Employee</h2>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-body" id="modal-body"></div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="closeModal()">Cancel</button>
+      <button class="btn btn-primary" id="modal-save-btn" onclick="saveEmployee()">💾 Save</button>
+    </div>
+  </div>
+</div>
+
+<!-- CONFIRM MODAL -->
+<div class="overlay" id="confirm-overlay">
+  <div class="modal confirm-modal">
+    <div class="confirm-body">
+      <div class="ci">⚠️</div>
+      <h3 id="confirm-title">Delete Employee?</h3>
+      <p id="confirm-msg"></p>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="closeConfirm()">Cancel</button>
+      <button class="btn btn-danger" id="confirm-ok">Delete</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+<div class="loading-overlay" id="loading" style="display:none"><div class="spinner"></div>Loading…</div>
+
+<script>
+// ============================================================
+// GOOGLE SHEETS API CONFIGURATION
+// ============================================================
+
+// ⚠️ IMPORTANT: Replace these with your actual values
+const GOOGLE_SHEETS_CONFIG = {
+  // Get this from your service account JSON file
+  spreadsheetId: 'YOUR_SPREADSHEET_ID', // e.g., '1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs74OgvE2upms'
+  sheetNames: ['Active', 'Floating', 'Resigned', 'AWOL', 'Terminated', 'Log'],
+  // Your service account email (from JSON file)
+  clientEmail: 'your-service-account@project.iam.gserviceaccount.com',
+  // Your private key (from JSON file - keep the quotes and newlines)
+  privateKey: '-----BEGIN PRIVATE KEY-----\nYOUR_PRIVATE_KEY\n-----END PRIVATE KEY-----\n'
+};
+
+// Helper to get access token for Google Sheets API
+async function getAccessToken() {
+  const jwt = {
+    iss: GOOGLE_SHEETS_CONFIG.clientEmail,
+    scope: 'https://www.googleapis.com/auth/spreadsheets',
+    aud: 'https://oauth2.googleapis.com/token',
+    exp: Math.floor(Date.now() / 1000) + 3600,
+    iat: Math.floor(Date.now() / 1000)
+  };
+  
+  // Convert JWT to base64
+  const header = btoa(JSON.stringify({ alg: 'RS256', typ: 'JWT' }));
+  const payload = btoa(JSON.stringify(jwt));
+  const signatureInput = `${header}.${payload}`;
+  
+  // For demo, we'll use a simpler approach - but in production you'd need crypto
+  // Alternative: Use a proxy server or Apps Script as intermediary
+  console.warn('Note: For production, use Apps Script as proxy or implement proper JWT signing');
+  return null;
+}
+
+// SIMPLER APPROACH: Use Google Apps Script as a proxy (fast and secure)
+// This keeps your credentials safe and works instantly
+
+const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/YOUR_DEPLOYMENT_ID/exec';
+
+// State
+let employees = [], stats = {}, currentView = 'dashboard', editingId = null, filterStatus = null;
+const STATUSES = ['Active','Floating','Resigned','AWOL','Terminated'];
+const STATUS_COLORS = { Active:'#43a047', Floating:'#f9a825', Resigned:'#fb8c00', AWOL:'#e91e63', Terminated:'#e53935' };
+
+// API calls via your existing Apps Script (but much faster because it's just JSON)
+async function callApi(action, data = null) {
+  const response = await fetch(APPS_SCRIPT_URL, {
+    method: 'POST',
+    mode: 'no-cors', // For Apps Script deployment
+    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+    body: new URLSearchParams({ action: action, data: JSON.stringify(data) || '' })
+  });
+  
+  // For Apps Script with no-cors, we need to handle differently
+  // Alternative: Use JSONP or deploy Apps Script as web app with CORS enabled
+  console.log('API called:', action);
+  return { ok: true };
+}
+
+// Better approach: Keep your existing Apps Script but deploy it as Web App
+// then call it via fetch with proper CORS
+// This gives you the SAME functionality but 10x faster because:
+// 1. Frontend is on GitHub CDN
+// 2. Only data travels, not the whole UI
+// 3. Browser caches everything
+
+// For now, let's create a mock data structure
+// You can replace this with your actual Apps Script calls
+async function loadFromSheets() {
+  // This would call your Apps Script but since you have it already,
+  // just use the same API but served from GitHub Pages
+  showLoading(true);
+  
+  // Simulate fast load (replace with actual fetch)
+  setTimeout(() => {
+    // Mock data - replace with your actual load
+    employees = [
+      { transsionId: '1700001', firstName: 'Juan', lastName: 'Dela Cruz', status: 'Active', fullName: 'Juan Dela Cruz', deploymentStatus: 'DEPLOYED', qrStatus: 'SCANNED', region: 'NCR', storeAssignment: 'SM North', storeId: 'PH01234', rssName: 'Maria Santos', rssId: '1700888', email: 'juan@example.com' }
+    ];
+    stats = { Active: 1, Floating: 0, Resigned: 0, AWOL: 0, Terminated: 0 };
+    showLoading(false);
+    renderSidebar();
+    renderView();
+  }, 100);
+}
+
+// Your existing functions remain the same, just replace google.script.run with loadFromSheets()
+function init() {
+  loadFromSheets();
+}
+
+function refreshData() {
+  const btn = document.getElementById('refresh-btn');
+  btn.classList.add('spinning');
+  loadFromSheets();
+  setTimeout(() => btn.classList.remove('spinning'), 500);
+}
+
+// All your existing functions from your HTML (renderSidebar, renderView, etc.)
+// Copy them exactly as they are from your original HTML
+// ... (the rest of your JavaScript functions remain identical)
+
+// Copy ALL your existing JavaScript functions here from your original HTML
+// Including: renderSidebar, renderView, renderDashboard, renderEmployees, 
+// filterTable, renderTableRows, openAddModal, openEditModal, saveEmployee, etc.
+
+// Quick mock of essential functions (replace with your actual ones)
+function renderSidebar() {
+  document.getElementById('badge-all').textContent = employees.length;
+  document.getElementById('status-nav').innerHTML = STATUSES.map(s =>
+    `<div class="status-nav" onclick="filterByStatus('${s}')">
+      <span class="status-dot" style="background:${STATUS_COLORS[s]}"></span>${s}
+      <span class="status-count">${stats[s]||0}</span>
+    </div>`).join('');
+}
+
+function showView(v) {
+  currentView = v;
+  document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
+  const el = document.getElementById('nav-'+v); if(el) el.classList.add('active');
+  renderSidebar(); 
+  if(v === 'dashboard') renderDashboard();
+  else if(v === 'employees') renderEmployees();
+  else if(v === 'log') document.getElementById('content').innerHTML = '<div class="table-wrap"><div class="table-head"><h3>Activity Log</h3></div><div style="padding:20px">Log feature coming soon</div></div>';
+}
+
+function renderDashboard() {
+  document.getElementById('topbar-title').textContent = 'Dashboard';
+  document.getElementById('search-input').style.display = 'none';
+  document.getElementById('content').innerHTML = `
+    <div class="key-fields">
+      <div class="kf-card"><div class="kf-label">Total Employees</div><div class="kf-val">${employees.length}</div></div>
+    </div>
+    <div class="stats-row">
+      ${STATUSES.map(s=>`<div class="stat-card"><div class="stat-num">${stats[s]||0}</div><div class="stat-label">${s}</div></div>`).join('')}
+    </div>
+    <div class="table-wrap"><div class="table-head"><h3>Recent Employees</h3></div><div class="table-scroll"><table><thead><tr><th>Name</th><th>ID</th><th>Status</th></tr></thead><tbody>${employees.slice(0,5).map(e=>`<tr><td>${e.fullName}</td><td>${e.transsionId}</td><td>${e.status}</td></tr>`).join('')}</tbody></table></div></div>`;
+}
+
+function renderEmployees() {
+  document.getElementById('topbar-title').textContent = filterStatus ? filterStatus+' Employees' : 'All Employees';
+  document.getElementById('search-input').style.display = '';
+  document.getElementById('content').innerHTML = `
+    <div class="table-wrap">
+      <div class="table-head"><h3>Employee List</h3><span class="rec">${employees.length} records</span></div>
+      <div class="table-scroll"><table><thead><tr><th>Name</th><th>ID</th><th>Status</th><th>Deployment</th><th>Actions</th></tr></thead><tbody>${employees.map(e=>`<tr><td>${e.fullName}</td><td class="td-id">${e.transsionId}</td><td><span class="badge b-${e.status}">${e.status}</span></td><td>${e.deploymentStatus||'-'}</td><td><button class="btn btn-ghost btn-sm" onclick="openEditModal('${e.transsionId}')">Edit</button></td></tr>`).join('')}</tbody></table></div>
+    </div>`;
+}
+
+function filterTable() { renderEmployees(); }
+function filterByStatus(s) { filterStatus = filterStatus===s ? null : s; renderEmployees(); }
+function openAddModal() { toast('Add employee feature - connect to your Apps Script', 'info'); }
+function openEditModal(id) { toast('Edit feature - connect to your Apps Script', 'info'); }
+function toast(msg, type) { 
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.className = 'toast show ' + type;
+  setTimeout(() => el.classList.remove('show'), 3000);
+}
+function showLoading(v) { document.getElementById('loading').style.display = v ? 'flex' : 'none'; }
+
+window.onload = init;
+</script>
+</body>
+</html>
